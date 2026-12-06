@@ -16,6 +16,22 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const USER = "PraiseTechzw";
+
+/** Repos the README features; their stars are cached for the artwork. */
+const FEATURED = [
+  "autopilot-cli",
+  "recipe",
+  "itrack-zimbabwe",
+  "borewatch",
+  "cut-smartfix",
+  "CUT-ICT-HELPDESK",
+  "teachfolio",
+  "mama-mobile",
+  "Paynow-NodeJS-SDK",
+  "mamas-shop",
+  "Lunavo",
+];
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
 
@@ -176,6 +192,23 @@ async function main() {
   mkdirSync(join(root, "site"), { recursive: true });
   writeFileSync(join(root, "site", "signals.json"), `${JSON.stringify(summary, null, 2)}\n`);
   console.log("wrote site/signals.json");
+
+  // Star counts for the selected-work board, so the artwork stays current.
+  const projects = Object.fromEntries(
+    own
+      .filter((r) => FEATURED.includes(r.name))
+      .map((r) => [
+        r.name,
+        {
+          stars: r.stargazers_count,
+          forks: r.forks_count,
+          language: r.language,
+          pushedAt: (r.pushed_at || "").slice(0, 10),
+        },
+      ]),
+  );
+  writeFileSync(join(root, "site", "projects.json"), `${JSON.stringify(projects, null, 2)}\n`);
+  console.log(`wrote site/projects.json (${Object.keys(projects).length} featured repos)`);
 
   console.log(stats.map((s) => `${s.value} ${s.label.replace(/\n/g, " ")}`).join(" | "));
 }

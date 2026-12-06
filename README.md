@@ -8,33 +8,36 @@
 
 **Software engineer in Chinhoyi, Zimbabwe.** I build web, mobile, and AI products for universities, clinics, water services, and small businesses.
 
-[![Portfolio](https://img.shields.io/badge/praisetech.tech-062b8a?style=flat-square)](https://praisetech.tech)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-062b8a?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/praisemasunga/)
-[![Email](https://img.shields.io/badge/praisetechzw@gmail.com-062b8a?style=flat-square&logo=gmail&logoColor=white)](mailto:praisetechzw@gmail.com)
-[![X](https://img.shields.io/badge/@praisetech__zw-062b8a?style=flat-square&logo=x&logoColor=white)](https://x.com/praisetech_zw)
+<a href="https://praisetech.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg"><img src="assets/link-portfolio-light.svg" alt="praisetech.tech" height="36"></picture></a>&nbsp;
+<a href="https://github.com/PraiseTechzw"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-github-dark.svg"><img src="assets/link-github-light.svg" alt="GitHub" height="36"></picture></a>&nbsp;
+<a href="https://www.linkedin.com/in/praisemasunga/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn" height="36"></picture></a>&nbsp;
+<a href="mailto:praisetechzw@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email" height="36"></picture></a>&nbsp;
+<a href="https://x.com/praisetech_zw"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-x-dark.svg"><img src="assets/link-x-light.svg" alt="X" height="36"></picture></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/signals-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/signals-light.svg">
-  <img alt="Contributions, public repositories, stars earned and pull requests, with a 52-week contribution sparkline. TypeScript, Dart, Python, JavaScript." src="assets/signals-light.svg" width="100%">
+  <img alt="GitHub signals: contributions in the last year, public repositories, stars earned and pull requests, with a 52-week contribution sparkline." src="assets/signals-light.svg" width="100%">
 </picture>
 
 </div>
 
 ## Selected work
 
-| Project | What it does | Built with |
-| --- | --- | --- |
-| **[autopilot-cli](https://github.com/PraiseTechzw/autopilot-cli)** &nbsp; [![stars](https://img.shields.io/github/stars/PraiseTechzw/autopilot-cli?style=flat-square&label=%E2%98%85&color=062b8a)](https://github.com/PraiseTechzw/autopilot-cli/stargazers) | Python CLI for bounded, inspectable AI-assisted development. The AI can read your repository; it cannot modify it without an explicit flag. | Python · VS Code |
-| **[Taste of Zimbabwe](https://github.com/PraiseTechzw/recipe)** &nbsp; [![stars](https://img.shields.io/github/stars/PraiseTechzw/recipe?style=flat-square&label=%E2%98%85&color=062b8a)](https://github.com/PraiseTechzw/recipe/stargazers) | Recipe discovery app with saved favourites and step-by-step cooking. On Google Play with 100+ installs. | Android · Web |
-| **[itrack-zimbabwe](https://github.com/PraiseTechzw/itrack-zimbabwe)** &nbsp; [![stars](https://img.shields.io/github/stars/PraiseTechzw/itrack-zimbabwe?style=flat-square&label=%E2%98%85&color=062b8a)](https://github.com/PraiseTechzw/itrack-zimbabwe/stargazers) | ERP covering inventory, purchases, sales, accounting, and requisitions for a Zimbabwean distributor. | PHP · MySQL |
-| **[borewatch](https://github.com/PraiseTechzw/borewatch)** &nbsp; [![stars](https://img.shields.io/github/stars/PraiseTechzw/borewatch?style=flat-square&label=%E2%98%85&color=062b8a)](https://github.com/PraiseTechzw/borewatch/stargazers) | Borehole registration, permit workflow, and field inspection, with a preliminary groundwater-risk screen. | Postgres · TypeScript |
-| **[CUT SmartFix](https://github.com/PraiseTechzw/cut-smartfix)** &nbsp; [![stars](https://img.shields.io/github/stars/PraiseTechzw/cut-smartfix?style=flat-square&label=%E2%98%85&color=062b8a)](https://github.com/PraiseTechzw/cut-smartfix/stargazers) | Campus maintenance for students, ICT technicians, physical-maintenance staff, security, and administrators. Android and web. | TypeScript |
-| **[CUT ICT Helpdesk](https://github.com/PraiseTechzw/CUT-ICT-HELPDESK)** &nbsp; [![stars](https://img.shields.io/github/stars/PraiseTechzw/CUT-ICT-HELPDESK?style=flat-square&label=%E2%98%85&color=062b8a)](https://github.com/PraiseTechzw/CUT-ICT-HELPDESK/stargazers) | Support ticket management for the university's ICT department. | PHP |
-| **[Teachfolio](https://github.com/PraiseTechzw/teachfolio)** &nbsp; [![stars](https://img.shields.io/github/stars/PraiseTechzw/teachfolio?style=flat-square&label=%E2%98%85&color=062b8a)](https://github.com/PraiseTechzw/teachfolio/stargazers) | Lesson planning, reflection, and evidence portfolios for teachers. Institution-scoped auth and private storage. | TypeScript · Supabase |
-| **[mama-mobile](https://github.com/PraiseTechzw/mama-mobile)** &nbsp; [![stars](https://img.shields.io/github/stars/PraiseTechzw/mama-mobile?style=flat-square&label=%E2%98%85&color=062b8a)](https://github.com/PraiseTechzw/mama-mobile/stargazers) | Pregnancy guidance for expecting mothers in English, ChiShona, and isiNdebele. | TypeScript |
+<div align="center">
 
-Also: [Paynow NodeJS SDK](https://github.com/PraiseTechzw/Paynow-NodeJS-SDK) (Zimbabwe's payment gateway), [mamas-shop](https://github.com/PraiseTechzw/mamas-shop) (offline sales, stock, and customer credit), [Lunavo](https://github.com/PraiseTechzw/Lunavo) (student wellness and peer support at CUT).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/work-light.svg">
+  <img alt="Selected work ranked by shipped impact: Autopilot CLI, Taste of Zimbabwe, itrack Zimbabwe, Borewatch, CUT SmartFix, CUT ICT Helpdesk, Teachfolio and Mama Mobile." src="assets/work-light.svg" width="100%">
+</picture>
+
+**Index** &nbsp; 01 [Autopilot CLI](https://github.com/PraiseTechzw/autopilot-cli) · 02 [Taste of Zimbabwe](https://github.com/PraiseTechzw/recipe) · 03 [itrack Zimbabwe](https://github.com/PraiseTechzw/itrack-zimbabwe) · 04 [Borewatch](https://github.com/PraiseTechzw/borewatch)<br>
+05 [CUT SmartFix](https://github.com/PraiseTechzw/cut-smartfix) · 06 [CUT ICT Helpdesk](https://github.com/PraiseTechzw/CUT-ICT-HELPDESK) · 07 [Teachfolio](https://github.com/PraiseTechzw/teachfolio) · 08 [Mama Mobile](https://github.com/PraiseTechzw/mama-mobile)
+
+<sub>Also: [Paynow NodeJS SDK](https://github.com/PraiseTechzw/Paynow-NodeJS-SDK) · [mamas-shop](https://github.com/PraiseTechzw/mamas-shop) · [Lunavo](https://github.com/PraiseTechzw/Lunavo)</sub>
+
+</div>
 
 ## Why the work looks like this
 
@@ -100,6 +103,12 @@ TypeScript and Python carry most of the work. Dart and Kotlin when the product h
 - Open to collaboration on education, health, water, and civic infrastructure.
 
 <div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+  <img alt="Praise Masunga, software engineer in Chinhoyi, Zimbabwe. Signature and seal." src="assets/footer-light.svg" width="100%">
+</picture>
 
 **[praisetech.tech](https://praisetech.tech)** · **[LinkedIn](https://www.linkedin.com/in/praisemasunga/)** · **[Email](mailto:praisetechzw@gmail.com)**
 

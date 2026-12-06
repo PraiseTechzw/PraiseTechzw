@@ -18,12 +18,16 @@ This repository is organized to keep the public profile clean while still making
 |       |-- signals.yml
 |       `-- snake.yml
 |-- assets/
+|   |-- footer-dark.svg
+|   |-- footer-light.svg
 |   |-- hero-dark.svg
 |   |-- hero-light.svg
 |   |-- signals-dark.svg
 |   |-- signals-light.svg
 |   |-- stack-dark.svg
-|   `-- stack-light.svg
+|   |-- stack-light.svg
+|   |-- work-dark.svg
+|   `-- work-light.svg
 |-- docs/
 |   `-- SETUP.md
 |-- scripts/
@@ -62,10 +66,11 @@ This repository is organized to keep the public profile clean while still making
 - `site/`: the GitHub Pages showcase source
 - `site/plates/`: real product screenshots used by the showcase, stored as WebP
 - `assets/signals-light.svg` and `assets/signals-dark.svg`: committed figures plate for the profile README, with a 52-week sparkline, one per GitHub theme
-- `assets/hero-*.svg` and `assets/stack-*.svg`: the animated banner and marquee stack plate, one per GitHub theme
-- `scripts/art.mjs`: renders the banner and stack plate from `scripts/logos.json`; no dependencies
-- `scripts/signals.mjs`: renders the signals plate and `site/signals.json` from live GitHub data; no dependencies
-- `.github/workflows/signals.yml`: refreshes the signals plate daily and commits it when the figures change
+- `assets/hero-*.svg`, `assets/stack-*.svg`, `assets/work-*.svg`, `assets/footer-*.svg`: the animated banner, marquee stack, selected-work board and signature footer, one per GitHub theme
+- `assets/link-*.svg`: the two-tone contact chips, one file per link per theme
+- `scripts/art.mjs`: renders all of the above from `scripts/logos.json` and the cached star counts; no dependencies
+- `scripts/signals.mjs`: renders the signals plate, `site/signals.json` and `site/projects.json` from live GitHub data; no dependencies
+- `.github/workflows/signals.yml`: refreshes the figures, then the artwork, daily; commits only when something moves
 - `.github/workflows/snake.yml`: rebuilds the animated contribution snake on the `output` branch nightly
 - `.github/workflows/pages.yml`: GitHub Pages deployment workflow
 - `.github/ISSUE_TEMPLATE/`: issue templates for bugs and template requests
@@ -128,7 +133,9 @@ Without a token the script still runs, minus the contribution count. The `Refres
 
 ## Artwork and Motion
 
-`assets/hero-*.svg` and `assets/stack-*.svg` are drawn by `node scripts/art.mjs`. The script is deterministic: edit the copy, palette or stack in `scripts/art.mjs` (and the icons in `scripts/logos.json`), rerun it, and commit the SVGs it writes.
+`assets/hero-*.svg`, `assets/stack-*.svg`, `assets/work-*.svg`, `assets/footer-*.svg` and `assets/link-*.svg` are drawn by `node scripts/art.mjs`. The script is deterministic: edit the copy, palette, projects or stack in `scripts/art.mjs` (and the icons in `scripts/logos.json`), rerun it, and commit the SVGs it writes.
+
+The selected-work board reads star counts from `site/projects.json`, which `scripts/signals.mjs` refreshes. Run signals before art if you want current stars locally; without the cache, the board simply omits them.
 
 - Motion is CSS inside the SVG, so it plays through GitHub's image proxy without JavaScript.
 - Every animation is disabled under `prefers-reduced-motion: reduce`.

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="160" viewBox="0 0 880 160" role="img" aria-label="Praise Masunga, software engineer in Chinhoyi, Zimbabwe. Signature and seal.">
+  <style>
+    .seal { animation: spin 42s linear infinite; transform-box: view-box; transform-origin: 790px 84px; }
+    .sig { animation: draw 1.4s ease-out .3s both; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes draw { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .seal, .sig { animation: none !important; } }
+  </style>
+  <defs>
+    <path id="sealPath" d="M 790,84 m -36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/>
+  </defs>
+
+  <rect width="880" height="160" fill="#0d1117"/>
+  <line x1="48" y1="24" x2="832" y2="24" stroke="rgba(233, 223, 204, 0.18)" stroke-width="1"/>
+
+  <text x="48" y="92" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#e9dfcc">Praise Masunga</text>
+  <path class="sig" d="M50 106 C 120 118, 210 96, 304 106" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-dasharray="320"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" letter-spacing="2" fill="#8d94a3">
+    <text x="48" y="132">SOFTWARE ENGINEER · CHINHOYI, ZIMBABWE</text>
+    <text x="48" y="148">17.36°S · 30.20°E · PRAISETECH.TECH</text>
+  </g>
+
+  <g class="seal">
+    <text font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="7.5" letter-spacing="1.6" fill="#8d94a3">
+      <textPath href="#sealPath">PRAISE MASUNGA · CHINHOYI · ZW </textPath>
+    </text>
+  </g>
+  <circle cx="790" cy="84" r="28" fill="none" stroke="rgba(233, 223, 204, 0.18)" stroke-width="1"/>
+  <circle cx="790" cy="84" r="34" fill="none" stroke="rgba(233, 223, 204, 0.18)" stroke-width="1" stroke-dasharray="1 5" opacity=".7"/>
+  <text x="790" y="91" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="#e9dfcc">PM</text>
+  <circle cx="790" cy="84" r="3" fill="#c9a227"/>
+</svg>
