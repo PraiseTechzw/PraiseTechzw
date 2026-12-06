@@ -1,0 +1,62 @@
+{
+  "itrack-zimbabwe": {
+    "stars": 7,
+    "forks": 2,
+    "language": "PHP",
+    "pushedAt": "2026-11-20"
+  },
+  "CUT-ICT-HELPDESK": {
+    "stars": 7,
+    "forks": 0,
+    "language": "PHP",
+    "pushedAt": "2026-11-19"
+  },
+  "autopilot-cli": {
+    "stars": 18,
+    "forks": 2,
+    "language": "Python",
+    "pushedAt": "2026-11-19"
+  },
+  "cut-smartfix": {
+    "stars": 6,
+    "forks": 0,
+    "language": "TypeScript",
+    "pushedAt": "2026-11-17"
+  },
+  "mama-mobile": {
+    "stars": 2,
+    "forks": 0,
+    "language": "TypeScript",
+    "pushedAt": "2026-11-13"
+  },
+  "mamas-shop": {
+    "stars": 2,
+    "forks": 0,
+    "language": "TypeScript",
+    "pushedAt": "2026-11-09"
+  },
+  "borewatch": {
+    "stars": 7,
+    "forks": 0,
+    "language": "PLpgSQL",
+    "pushedAt": "2026-11-03"
+  },
+  "recipe": {
+    "stars": 14,
+    "forks": 5,
+    "language": "HTML",
+    "pushedAt": "2026-10-27"
+  },
+  "teachfolio": {
+    "stars": 4,
+    "forks": 0,
+    "language": "TypeScript",
+    "pushedAt": "2026-10-24"
+  },
+  "Lunavo": {
+    "stars": 2,
+    "forks": 0,
+    "language": "TypeScript",
+    "pushedAt": "2026-03-18"
+  }
+}

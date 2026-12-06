@@ -7,30 +7,38 @@
   .spin-b { animation: spin 82s linear infinite reverse; }
   .spin-c { animation: spin 24s linear infinite; }
   .orbit { animation: spin 16s linear infinite; }
-  .spin-a, .spin-b, .spin-c, .orbit { transform-box: view-box; transform-origin: 724px 128px; }
+  .orbit-b { animation: spin 27s linear infinite reverse; }
+  .spin-a, .spin-b, .spin-c, .orbit, .orbit-b { transform-box: view-box; transform-origin: 724px 128px; }
   .pulse { animation: pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   .rule { animation: rule .9s cubic-bezier(.2,.7,.2,1) .18s both; transform-box: fill-box; transform-origin: left center; }
+  .glow { animation: breathe 9s ease-in-out infinite; }
+  .sheen { animation: sheen 8s cubic-bezier(.4,0,.2,1) 1.6s infinite; }
   .row-a { animation: slide 58s linear infinite; }
   .row-b { animation: slide 74s linear infinite reverse; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes pulse { 0%, 100% { opacity: .25; transform: scale(1); } 50% { opacity: .7; transform: scale(2.1); } }
+  @keyframes breathe { 0%, 100% { opacity: .72; } 50% { opacity: 1; } }
+  @keyframes sheen { 0%, 58% { transform: translateX(0); opacity: 0; } 62% { opacity: .55; } 84% { transform: translateX(760px); opacity: .55; } 86%, 100% { transform: translateX(760px); opacity: 0; } }
   @keyframes slide { from { transform: translateX(0); } to { transform: translateX(var(--shift)); } }
   @media (prefers-reduced-motion: reduce) {
-    .rise, .spin-a, .spin-b, .spin-c, .orbit, .pulse, .rule, .row-a, .row-b { animation: none !important; }
+    .rise, .spin-a, .spin-b, .spin-c, .orbit, .orbit-b, .pulse, .rule, .glow, .sheen, .row-a, .row-b { animation: none !important; }
   }</style>
   <defs>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#062b8a" stop-opacity="0.09"/>
       <stop offset="100%" stop-color="#062b8a" stop-opacity="0"/>
     </radialGradient>
+    <mask id="sheenMask" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="280">
+      <rect class="sheen" x="-200" y="36" width="180" height="130" fill="#fff"/>
+    </mask>
     <clipPath id="heroClip"><rect width="880" height="280"/></clipPath>
   </defs>
 
   <rect width="880" height="280" fill="#e6dbc7"/>
   <g clip-path="url(#heroClip)">
-    <ellipse cx="724" cy="128" rx="230" ry="190" fill="url(#glow)"/>
+    <ellipse class="glow" cx="724" cy="128" rx="230" ry="190" fill="url(#glow)"/>
     <g fill="rgba(6, 43, 138, 0.10)">
       <circle cx="40" cy="28" r="0.9"/><circle cx="74" cy="28" r="0.9"/><circle cx="108" cy="28" r="0.9"/><circle cx="142" cy="28" r="0.9"/><circle cx="176" cy="28" r="0.9"/><circle cx="210" cy="28" r="0.9"/><circle cx="244" cy="28" r="0.9"/><circle cx="278" cy="28" r="0.9"/><circle cx="312" cy="28" r="0.9"/><circle cx="346" cy="28" r="0.9"/><circle cx="380" cy="28" r="0.9"/><circle cx="414" cy="28" r="0.9"/><circle cx="448" cy="28" r="0.9"/><circle cx="482" cy="28" r="0.9"/><circle cx="516" cy="28" r="0.9"/><circle cx="550" cy="28" r="0.9"/><circle cx="584" cy="28" r="0.9"/><circle cx="618" cy="28" r="0.9"/><circle cx="652" cy="28" r="0.9"/><circle cx="686" cy="28" r="0.9"/><circle cx="720" cy="28" r="0.9"/><circle cx="754" cy="28" r="0.9"/><circle cx="788" cy="28" r="0.9"/><circle cx="822" cy="28" r="0.9"/><circle cx="40" cy="56" r="0.9"/><circle cx="74" cy="56" r="0.9"/><circle cx="108" cy="56" r="0.9"/><circle cx="142" cy="56" r="0.9"/><circle cx="176" cy="56" r="0.9"/><circle cx="210" cy="56" r="0.9"/><circle cx="244" cy="56" r="0.9"/><circle cx="278" cy="56" r="0.9"/><circle cx="312" cy="56" r="0.9"/><circle cx="346" cy="56" r="0.9"/><circle cx="380" cy="56" r="0.9"/><circle cx="414" cy="56" r="0.9"/><circle cx="448" cy="56" r="0.9"/><circle cx="482" cy="56" r="0.9"/><circle cx="516" cy="56" r="0.9"/><circle cx="550" cy="56" r="0.9"/><circle cx="584" cy="56" r="0.9"/><circle cx="618" cy="56" r="0.9"/><circle cx="652" cy="56" r="0.9"/><circle cx="686" cy="56" r="0.9"/><circle cx="720" cy="56" r="0.9"/><circle cx="754" cy="56" r="0.9"/><circle cx="788" cy="56" r="0.9"/><circle cx="822" cy="56" r="0.9"/><circle cx="40" cy="84" r="0.9"/><circle cx="74" cy="84" r="0.9"/><circle cx="108" cy="84" r="0.9"/><circle cx="142" cy="84" r="0.9"/><circle cx="176" cy="84" r="0.9"/><circle cx="210" cy="84" r="0.9"/><circle cx="244" cy="84" r="0.9"/><circle cx="278" cy="84" r="0.9"/><circle cx="312" cy="84" r="0.9"/><circle cx="346" cy="84" r="0.9"/><circle cx="380" cy="84" r="0.9"/><circle cx="414" cy="84" r="0.9"/><circle cx="448" cy="84" r="0.9"/><circle cx="482" cy="84" r="0.9"/><circle cx="516" cy="84" r="0.9"/><circle cx="550" cy="84" r="0.9"/><circle cx="584" cy="84" r="0.9"/><circle cx="618" cy="84" r="0.9"/><circle cx="652" cy="84" r="0.9"/><circle cx="686" cy="84" r="0.9"/><circle cx="720" cy="84" r="0.9"/><circle cx="754" cy="84" r="0.9"/><circle cx="788" cy="84" r="0.9"/><circle cx="822" cy="84" r="0.9"/><circle cx="40" cy="112" r="0.9"/><circle cx="74" cy="112" r="0.9"/><circle cx="108" cy="112" r="0.9"/><circle cx="142" cy="112" r="0.9"/><circle cx="176" cy="112" r="0.9"/><circle cx="210" cy="112" r="0.9"/><circle cx="244" cy="112" r="0.9"/><circle cx="278" cy="112" r="0.9"/><circle cx="312" cy="112" r="0.9"/><circle cx="346" cy="112" r="0.9"/><circle cx="380" cy="112" r="0.9"/><circle cx="414" cy="112" r="0.9"/><circle cx="448" cy="112" r="0.9"/><circle cx="482" cy="112" r="0.9"/><circle cx="516" cy="112" r="0.9"/><circle cx="550" cy="112" r="0.9"/><circle cx="584" cy="112" r="0.9"/><circle cx="618" cy="112" r="0.9"/><circle cx="652" cy="112" r="0.9"/><circle cx="686" cy="112" r="0.9"/><circle cx="720" cy="112" r="0.9"/><circle cx="754" cy="112" r="0.9"/><circle cx="788" cy="112" r="0.9"/><circle cx="822" cy="112" r="0.9"/><circle cx="40" cy="140" r="0.9"/><circle cx="74" cy="140" r="0.9"/><circle cx="108" cy="140" r="0.9"/><circle cx="142" cy="140" r="0.9"/><circle cx="176" cy="140" r="0.9"/><circle cx="210" cy="140" r="0.9"/><circle cx="244" cy="140" r="0.9"/><circle cx="278" cy="140" r="0.9"/><circle cx="312" cy="140" r="0.9"/><circle cx="346" cy="140" r="0.9"/><circle cx="380" cy="140" r="0.9"/><circle cx="414" cy="140" r="0.9"/><circle cx="448" cy="140" r="0.9"/><circle cx="482" cy="140" r="0.9"/><circle cx="516" cy="140" r="0.9"/><circle cx="550" cy="140" r="0.9"/><circle cx="584" cy="140" r="0.9"/><circle cx="618" cy="140" r="0.9"/><circle cx="652" cy="140" r="0.9"/><circle cx="686" cy="140" r="0.9"/><circle cx="720" cy="140" r="0.9"/><circle cx="754" cy="140" r="0.9"/><circle cx="788" cy="140" r="0.9"/><circle cx="822" cy="140" r="0.9"/><circle cx="40" cy="168" r="0.9"/><circle cx="74" cy="168" r="0.9"/><circle cx="108" cy="168" r="0.9"/><circle cx="142" cy="168" r="0.9"/><circle cx="176" cy="168" r="0.9"/><circle cx="210" cy="168" r="0.9"/><circle cx="244" cy="168" r="0.9"/><circle cx="278" cy="168" r="0.9"/><circle cx="312" cy="168" r="0.9"/><circle cx="346" cy="168" r="0.9"/><circle cx="380" cy="168" r="0.9"/><circle cx="414" cy="168" r="0.9"/><circle cx="448" cy="168" r="0.9"/><circle cx="482" cy="168" r="0.9"/><circle cx="516" cy="168" r="0.9"/><circle cx="550" cy="168" r="0.9"/><circle cx="584" cy="168" r="0.9"/><circle cx="618" cy="168" r="0.9"/><circle cx="652" cy="168" r="0.9"/><circle cx="686" cy="168" r="0.9"/><circle cx="720" cy="168" r="0.9"/><circle cx="754" cy="168" r="0.9"/><circle cx="788" cy="168" r="0.9"/><circle cx="822" cy="168" r="0.9"/><circle cx="40" cy="196" r="0.9"/><circle cx="74" cy="196" r="0.9"/><circle cx="108" cy="196" r="0.9"/><circle cx="142" cy="196" r="0.9"/><circle cx="176" cy="196" r="0.9"/><circle cx="210" cy="196" r="0.9"/><circle cx="244" cy="196" r="0.9"/><circle cx="278" cy="196" r="0.9"/><circle cx="312" cy="196" r="0.9"/><circle cx="346" cy="196" r="0.9"/><circle cx="380" cy="196" r="0.9"/><circle cx="414" cy="196" r="0.9"/><circle cx="448" cy="196" r="0.9"/><circle cx="482" cy="196" r="0.9"/><circle cx="516" cy="196" r="0.9"/><circle cx="550" cy="196" r="0.9"/><circle cx="584" cy="196" r="0.9"/><circle cx="618" cy="196" r="0.9"/><circle cx="652" cy="196" r="0.9"/><circle cx="686" cy="196" r="0.9"/><circle cx="720" cy="196" r="0.9"/><circle cx="754" cy="196" r="0.9"/><circle cx="788" cy="196" r="0.9"/><circle cx="822" cy="196" r="0.9"/><circle cx="40" cy="224" r="0.9"/><circle cx="74" cy="224" r="0.9"/><circle cx="108" cy="224" r="0.9"/><circle cx="142" cy="224" r="0.9"/><circle cx="176" cy="224" r="0.9"/><circle cx="210" cy="224" r="0.9"/><circle cx="244" cy="224" r="0.9"/><circle cx="278" cy="224" r="0.9"/><circle cx="312" cy="224" r="0.9"/><circle cx="346" cy="224" r="0.9"/><circle cx="380" cy="224" r="0.9"/><circle cx="414" cy="224" r="0.9"/><circle cx="448" cy="224" r="0.9"/><circle cx="482" cy="224" r="0.9"/><circle cx="516" cy="224" r="0.9"/><circle cx="550" cy="224" r="0.9"/><circle cx="584" cy="224" r="0.9"/><circle cx="618" cy="224" r="0.9"/><circle cx="652" cy="224" r="0.9"/><circle cx="686" cy="224" r="0.9"/><circle cx="720" cy="224" r="0.9"/><circle cx="754" cy="224" r="0.9"/><circle cx="788" cy="224" r="0.9"/><circle cx="822" cy="224" r="0.9"/><circle cx="40" cy="252" r="0.9"/><circle cx="74" cy="252" r="0.9"/><circle cx="108" cy="252" r="0.9"/><circle cx="142" cy="252" r="0.9"/><circle cx="176" cy="252" r="0.9"/><circle cx="210" cy="252" r="0.9"/><circle cx="244" cy="252" r="0.9"/><circle cx="278" cy="252" r="0.9"/><circle cx="312" cy="252" r="0.9"/><circle cx="346" cy="252" r="0.9"/><circle cx="380" cy="252" r="0.9"/><circle cx="414" cy="252" r="0.9"/><circle cx="448" cy="252" r="0.9"/><circle cx="482" cy="252" r="0.9"/><circle cx="516" cy="252" r="0.9"/><circle cx="550" cy="252" r="0.9"/><circle cx="584" cy="252" r="0.9"/><circle cx="618" cy="252" r="0.9"/><circle cx="652" cy="252" r="0.9"/><circle cx="686" cy="252" r="0.9"/><circle cx="720" cy="252" r="0.9"/><circle cx="754" cy="252" r="0.9"/><circle cx="788" cy="252" r="0.9"/><circle cx="822" cy="252" r="0.9"/>
     </g>
@@ -48,6 +56,7 @@
   </g>
 
   <text class="rise d1" x="48" y="126" font-family="Georgia, 'Times New Roman', serif" font-size="72" letter-spacing="-2" fill="#062b8a">Praise Masunga</text>
+  <text x="48" y="126" font-family="Georgia, 'Times New Roman', serif" font-size="72" letter-spacing="-2" fill="#ffffff" opacity=".4" mask="url(#sheenMask)">Praise Masunga</text>
   <rect class="rule" x="48" y="150" width="104" height="3" fill="#062b8a"/>
 
   <text class="rise d2" x="48" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#455d9a">I build the registers, ledgers and helpdesks that institutions run on.</text>
@@ -73,6 +82,7 @@
     <circle cx="724" cy="128" r="45" fill="none" stroke="rgba(6, 43, 138, 0.16)" stroke-width="1"/>
     <circle class="spin-c" cx="724" cy="128" r="45" fill="none" stroke="#062b8a" stroke-width="2" stroke-dasharray="128 155" stroke-linecap="round" opacity="0.55"/>
     <g class="orbit"><circle cx="724" cy="38" r="4.5" fill="#c9a227"/></g>
+    <g class="orbit-b"><circle cx="724" cy="218" r="2.8" fill="#062b8a" opacity=".55"/></g>
     <g stroke="#062b8a" stroke-width="1.4" opacity="0.7">
       <line x1="724" y1="128" x2="724" y2="119"/>
       <line x1="724" y1="128" x2="733" y2="128"/>

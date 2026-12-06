@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="36" viewBox="0 0 60 36" role="img" aria-label="X">
+  <style>
+    .shine { animation: sweep 1.2s ease-out 1s both; }
+    @keyframes sweep { from { transform: translateX(-180px); } to { transform: translateX(240px); } }
+    @media (prefers-reduced-motion: reduce) { .shine { animation: none; opacity: 0; } }
+  </style>
+  <defs>
+    <clipPath id="clip-x-light"><rect width="60" height="36" rx="18"/></clipPath>
+    <linearGradient id="sh-light" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip-x-light)">
+    <rect width="60" height="36" rx="18" fill="#062b8a"/>
+    <rect width="60" height="36" rx="18" fill="none" stroke="rgba(233, 223, 204, 0.25)"/>
+    <rect class="shine" x="-70" y="0" width="70" height="36" fill="url(#sh-light)"/>
+  </g>
+  <g transform="translate(14 10.5) scale(0.625)" fill="#e9dfcc"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></g>
+  <text x="37" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e9dfcc">X</text>
+</svg>

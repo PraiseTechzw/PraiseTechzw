@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="36" viewBox="0 0 86 36" role="img" aria-label="Email">
+  <style>
+    .shine { animation: sweep 1.2s ease-out 1s both; }
+    @keyframes sweep { from { transform: translateX(-180px); } to { transform: translateX(240px); } }
+    @media (prefers-reduced-motion: reduce) { .shine { animation: none; opacity: 0; } }
+  </style>
+  <defs>
+    <clipPath id="clip-email-light"><rect width="86" height="36" rx="18"/></clipPath>
+    <linearGradient id="sh-light" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip-email-light)">
+    <rect width="86" height="36" rx="18" fill="#062b8a"/>
+    <rect width="86" height="36" rx="18" fill="none" stroke="rgba(233, 223, 204, 0.25)"/>
+    <rect class="shine" x="-70" y="0" width="70" height="36" fill="url(#sh-light)"/>
+  </g>
+  <g transform="translate(14 10.5) scale(0.625)" fill="#e9dfcc"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></g>
+  <text x="37" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e9dfcc">Email</text>
+</svg>
