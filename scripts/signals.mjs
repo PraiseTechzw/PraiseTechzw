@@ -48,26 +48,28 @@ function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-/** Editorial plate: four figures, one accent block, nothing else. */
-function plate(theme, stats) {
+/** Editorial plate: four figures, a year of weeks, one accent block, nothing else. */
+function plate(theme, stats, weeks) {
   const t =
     theme === "dark"
-      ? { bg: "#0d1117", ink: "#e9dfcc", soft: "#8d94a3" }
-      : { bg: "#e6dbc7", ink: "#062b8a", soft: "#4a63a0" };
+      ? { bg: "#0d1117", ink: "#e9dfcc", soft: "#8d94a3", line: "rgba(233, 223, 204, 0.18)" }
+      : { bg: "#e6dbc7", ink: "#062b8a", soft: "#455d9a", line: "rgba(6, 43, 138, 0.16)" };
 
   const W = 880;
-  const H = 148;
+  const H = 180;
   const cols = [40, 250, 460, 670];
   const cells = stats.slice(0, 4);
+  const bandTop = 148;
+  const bandH = 22;
 
   const numbers = cells
-    .map((c, i) => `  <text x="${cols[i]}" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="${t.ink}" letter-spacing="-1.5">${esc(c.value)}</text>`)
+    .map((c, i) => `  <g class="stat" style="animation-delay:${80 + i * 70}ms"><text x="${cols[i]}" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="${t.ink}" letter-spacing="-1.5">${esc(c.value)}</text></g>`)
     .join("\n");
 
   const labels = cells
     .map((c, i) => {
       const lines = c.label.split("\n");
-      const y0 = 100;
+      const y0 = 98;
       return lines
         .map((line, j) => `  <text x="${cols[i]}" y="${y0 + j * 18}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="${t.soft}">${esc(line)}</text>`)
         .join("\n");
@@ -75,12 +77,41 @@ function plate(theme, stats) {
     .join("\n");
 
   const langs = esc(stats.map((s) => s.stack).filter(Boolean)[0] || "");
+  const max = Math.max(1, ...weeks);
+  const barW = 6;
+  const gap = 3;
+  const bars = weeks.length
+    ? weeks
+        .map((v, i) => {
+          const h = Math.max(2, Math.round((v / max) * bandH));
+          const x = 40 + i * (barW + gap);
+          const last = i === weeks.length - 1;
+          return `  <rect class="bar" style="animation-delay:${i * 11}ms" x="${x}" y="${bandTop + bandH - h}" width="${barW}" height="${h}" rx="1" fill="${last ? "#c9a227" : t.ink}" ${last ? "" : `fill-opacity="${(0.28 + 0.62 * (v / max)).toFixed(2)}"`}/>`;
+        })
+        .join("\n")
+    : "";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="GitHub signals for ${esc(USER)}: ${esc(cells.map((c) => `${c.value} ${c.label.replace(/\n/g, " ")}`).join(", "))}">
+  <style>
+    .stat { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .bar { animation: grow .6s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; transform-origin: center bottom; }
+    .pulse { animation: pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes pulse { 0%, 100% { opacity: .2; transform: scale(1); } 50% { opacity: .65; transform: scale(2); } }
+    @media (prefers-reduced-motion: reduce) { .stat, .bar, .pulse { animation: none !important; } }
+  </style>
   <rect width="${W}" height="${H}" fill="${t.bg}"/>
 ${numbers}
 ${labels}
-  <text x="40" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="${t.soft}">${langs}</text>
+  <line x1="40" y1="134" x2="840" y2="134" stroke="${t.line}" stroke-width="1"/>
+${bars}
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="840" y="156" text-anchor="end" font-size="13.5" fill="${t.soft}">${langs}</text>
+    <circle class="pulse" cx="640" cy="168" r="3.4" fill="#c9a227"/>
+    <circle cx="640" cy="168" r="2.6" fill="#c9a227"/>
+    <text x="840" y="172" text-anchor="end" font-size="9.5" letter-spacing="1.6" fill="${t.soft}">UPDATED DAILY · 52 WEEKS</text>
+  </g>
 </svg>
 `;
 }
@@ -105,11 +136,15 @@ async function main() {
     .join(" · ");
 
   let contributions = null;
+  let weeks = [];
   const gql = await graphql(
-    `query { user(login: "${USER}") { contributionsCollection { contributionCalendar { totalContributions } totalPullRequestContributions } } }`,
+    `query { user(login: "${USER}") { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { contributionCount } } } totalPullRequestContributions } } }`,
   ).catch(() => null);
   if (gql?.user) {
     contributions = gql.user.contributionsCollection.contributionCalendar.totalContributions;
+    weeks = (gql.user.contributionsCollection.contributionCalendar.weeks || [])
+      .map((w) => w.contributionDays.reduce((n, d) => n + d.contributionCount, 0))
+      .slice(-52);
   }
   const prs = gql?.user?.contributionsCollection?.totalPullRequestContributions ?? null;
 
@@ -126,7 +161,7 @@ async function main() {
   mkdirSync(join(root, "assets"), { recursive: true });
   for (const theme of ["light", "dark"]) {
     const out = join(root, "assets", `signals-${theme}.svg`);
-    writeFileSync(out, plate(theme, stats));
+    writeFileSync(out, plate(theme, stats, weeks));
     console.log(`wrote assets/signals-${theme}.svg`);
   }
 

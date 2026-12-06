@@ -26,6 +26,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Render artwork
+        run: node scripts/art.mjs
+
       - name: Render signal plates
         run: node scripts/signals.mjs
         env:
@@ -33,12 +36,12 @@ jobs:
 
       - name: Commit if the figures moved
         run: |
-          if git diff --quiet -- assets/signals-light.svg assets/signals-dark.svg site/signals.json; then
+          if git diff --quiet -- assets site/signals.json; then
             echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/signals-light.svg assets/signals-dark.svg site/signals.json
+          git add assets site/signals.json
           git commit -m "chore: refresh signals plates"
           git push

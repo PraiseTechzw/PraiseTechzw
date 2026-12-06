@@ -15,13 +15,20 @@ This repository is organized to keep the public profile clean while still making
 |   |-- pull_request_template.md
 |   `-- workflows/
 |       |-- pages.yml
-|       `-- signals.yml
+|       |-- signals.yml
+|       `-- snake.yml
 |-- assets/
+|   |-- hero-dark.svg
+|   |-- hero-light.svg
 |   |-- signals-dark.svg
-|   `-- signals-light.svg
+|   |-- signals-light.svg
+|   |-- stack-dark.svg
+|   `-- stack-light.svg
 |-- docs/
 |   `-- SETUP.md
 |-- scripts/
+|   |-- art.mjs
+|   |-- logos.json
 |   `-- signals.mjs
 |-- site/
 |   |-- 404.html
@@ -54,9 +61,12 @@ This repository is organized to keep the public profile clean while still making
 - `README.md`: the live GitHub profile README shown on the profile page
 - `site/`: the GitHub Pages showcase source
 - `site/plates/`: real product screenshots used by the showcase, stored as WebP
-- `assets/signals-light.svg` and `assets/signals-dark.svg`: committed figures plate for the profile README, one per GitHub theme
+- `assets/signals-light.svg` and `assets/signals-dark.svg`: committed figures plate for the profile README, with a 52-week sparkline, one per GitHub theme
+- `assets/hero-*.svg` and `assets/stack-*.svg`: the animated banner and marquee stack plate, one per GitHub theme
+- `scripts/art.mjs`: renders the banner and stack plate from `scripts/logos.json`; no dependencies
 - `scripts/signals.mjs`: renders the signals plate and `site/signals.json` from live GitHub data; no dependencies
 - `.github/workflows/signals.yml`: refreshes the signals plate daily and commits it when the figures change
+- `.github/workflows/snake.yml`: rebuilds the animated contribution snake on the `output` branch nightly
 - `.github/workflows/pages.yml`: GitHub Pages deployment workflow
 - `.github/ISSUE_TEMPLATE/`: issue templates for bugs and template requests
 - `.github/pull_request_template.md`: pull request checklist
@@ -115,6 +125,17 @@ GITHUB_TOKEN=... node scripts/signals.mjs
 ```
 
 Without a token the script still runs, minus the contribution count. The `Refresh signals` workflow does the same thing on a daily schedule and commits only when a figure changes.
+
+## Artwork and Motion
+
+`assets/hero-*.svg` and `assets/stack-*.svg` are drawn by `node scripts/art.mjs`. The script is deterministic: edit the copy, palette or stack in `scripts/art.mjs` (and the icons in `scripts/logos.json`), rerun it, and commit the SVGs it writes.
+
+- Motion is CSS inside the SVG, so it plays through GitHub's image proxy without JavaScript.
+- Every animation is disabled under `prefers-reduced-motion: reduce`.
+- Both themes are separate files and are selected in the README with `<picture>`.
+- The canvas is 880px wide so GitHub displays it at 1:1 instead of shrinking the type.
+
+The contribution snake is the only generated asset that is not committed to `main`. `snake.yml` regenerates it nightly on the `output` branch, and the README loads it from there.
 
 ## GitHub Profile Notes
 

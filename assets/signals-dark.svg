@@ -1,16 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="148" viewBox="0 0 880 148" role="img" aria-label="GitHub signals for PraiseTechzw: 6,784 contributions in the last year, 174 public repositories, 247 stars earned, 189 pull requests">
-  <rect width="880" height="148" fill="#0d1117"/>
-  <text x="40" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#e9dfcc" letter-spacing="-1.5">6,784</text>
-  <text x="250" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#e9dfcc" letter-spacing="-1.5">174</text>
-  <text x="460" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#e9dfcc" letter-spacing="-1.5">247</text>
-  <text x="670" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#e9dfcc" letter-spacing="-1.5">189</text>
-  <text x="40" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">contributions</text>
-  <text x="40" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">in the last year</text>
-  <text x="250" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">public</text>
-  <text x="250" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">repositories</text>
-  <text x="460" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">stars</text>
-  <text x="460" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">earned</text>
-  <text x="670" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">pull</text>
-  <text x="670" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">requests</text>
-  <text x="40" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">TypeScript · Dart · Python · JavaScript</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-label="GitHub signals for PraiseTechzw: 6,790 contributions in the last year, 175 public repositories, 248 stars earned, 189 pull requests">
+  <style>
+    .stat { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .bar { animation: grow .6s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; transform-origin: center bottom; }
+    .pulse { animation: pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes pulse { 0%, 100% { opacity: .2; transform: scale(1); } 50% { opacity: .65; transform: scale(2); } }
+    @media (prefers-reduced-motion: reduce) { .stat, .bar, .pulse { animation: none !important; } }
+  </style>
+  <rect width="880" height="180" fill="#0d1117"/>
+  <g class="stat" style="animation-delay:80ms"><text x="40" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#e9dfcc" letter-spacing="-1.5">6,790</text></g>
+  <g class="stat" style="animation-delay:150ms"><text x="250" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#e9dfcc" letter-spacing="-1.5">175</text></g>
+  <g class="stat" style="animation-delay:220ms"><text x="460" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#e9dfcc" letter-spacing="-1.5">248</text></g>
+  <g class="stat" style="animation-delay:290ms"><text x="670" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="58" fill="#e9dfcc" letter-spacing="-1.5">189</text></g>
+  <text x="40" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">contributions</text>
+  <text x="40" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">in the last year</text>
+  <text x="250" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">public</text>
+  <text x="250" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">repositories</text>
+  <text x="460" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">stars</text>
+  <text x="460" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">earned</text>
+  <text x="670" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">pull</text>
+  <text x="670" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#8d94a3">requests</text>
+  <line x1="40" y1="134" x2="840" y2="134" stroke="rgba(233, 223, 204, 0.18)" stroke-width="1"/>
+  <rect class="bar" style="animation-delay:0ms" x="40" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.30"/>
+  <rect class="bar" style="animation-delay:11ms" x="49" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.28"/>
+  <rect class="bar" style="animation-delay:22ms" x="58" y="162" width="6" height="8" rx="1" fill="#e9dfcc" fill-opacity="0.49"/>
+  <rect class="bar" style="animation-delay:33ms" x="67" y="160" width="6" height="10" rx="1" fill="#e9dfcc" fill-opacity="0.57"/>
+  <rect class="bar" style="animation-delay:44ms" x="76" y="167" width="6" height="3" rx="1" fill="#e9dfcc" fill-opacity="0.35"/>
+  <rect class="bar" style="animation-delay:55ms" x="85" y="163" width="6" height="7" rx="1" fill="#e9dfcc" fill-opacity="0.48"/>
+  <rect class="bar" style="animation-delay:66ms" x="94" y="158" width="6" height="12" rx="1" fill="#e9dfcc" fill-opacity="0.62"/>
+  <rect class="bar" style="animation-delay:77ms" x="103" y="148" width="6" height="22" rx="1" fill="#e9dfcc" fill-opacity="0.90"/>
+  <rect class="bar" style="animation-delay:88ms" x="112" y="154" width="6" height="16" rx="1" fill="#e9dfcc" fill-opacity="0.73"/>
+  <rect class="bar" style="animation-delay:99ms" x="121" y="166" width="6" height="4" rx="1" fill="#e9dfcc" fill-opacity="0.39"/>
+  <rect class="bar" style="animation-delay:110ms" x="130" y="163" width="6" height="7" rx="1" fill="#e9dfcc" fill-opacity="0.47"/>
+  <rect class="bar" style="animation-delay:121ms" x="139" y="161" width="6" height="9" rx="1" fill="#e9dfcc" fill-opacity="0.54"/>
+  <rect class="bar" style="animation-delay:132ms" x="148" y="161" width="6" height="9" rx="1" fill="#e9dfcc" fill-opacity="0.53"/>
+  <rect class="bar" style="animation-delay:143ms" x="157" y="165" width="6" height="5" rx="1" fill="#e9dfcc" fill-opacity="0.41"/>
+  <rect class="bar" style="animation-delay:154ms" x="166" y="162" width="6" height="8" rx="1" fill="#e9dfcc" fill-opacity="0.51"/>
+  <rect class="bar" style="animation-delay:165ms" x="175" y="163" width="6" height="7" rx="1" fill="#e9dfcc" fill-opacity="0.48"/>
+  <rect class="bar" style="animation-delay:176ms" x="184" y="160" width="6" height="10" rx="1" fill="#e9dfcc" fill-opacity="0.56"/>
+  <rect class="bar" style="animation-delay:187ms" x="193" y="158" width="6" height="12" rx="1" fill="#e9dfcc" fill-opacity="0.63"/>
+  <rect class="bar" style="animation-delay:198ms" x="202" y="165" width="6" height="5" rx="1" fill="#e9dfcc" fill-opacity="0.41"/>
+  <rect class="bar" style="animation-delay:209ms" x="211" y="167" width="6" height="3" rx="1" fill="#e9dfcc" fill-opacity="0.37"/>
+  <rect class="bar" style="animation-delay:220ms" x="220" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.33"/>
+  <rect class="bar" style="animation-delay:231ms" x="229" y="167" width="6" height="3" rx="1" fill="#e9dfcc" fill-opacity="0.37"/>
+  <rect class="bar" style="animation-delay:242ms" x="238" y="163" width="6" height="7" rx="1" fill="#e9dfcc" fill-opacity="0.47"/>
+  <rect class="bar" style="animation-delay:253ms" x="247" y="164" width="6" height="6" rx="1" fill="#e9dfcc" fill-opacity="0.45"/>
+  <rect class="bar" style="animation-delay:264ms" x="256" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.33"/>
+  <rect class="bar" style="animation-delay:275ms" x="265" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.30"/>
+  <rect class="bar" style="animation-delay:286ms" x="274" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.34"/>
+  <rect class="bar" style="animation-delay:297ms" x="283" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.34"/>
+  <rect class="bar" style="animation-delay:308ms" x="292" y="167" width="6" height="3" rx="1" fill="#e9dfcc" fill-opacity="0.36"/>
+  <rect class="bar" style="animation-delay:319ms" x="301" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.33"/>
+  <rect class="bar" style="animation-delay:330ms" x="310" y="166" width="6" height="4" rx="1" fill="#e9dfcc" fill-opacity="0.39"/>
+  <rect class="bar" style="animation-delay:341ms" x="319" y="166" width="6" height="4" rx="1" fill="#e9dfcc" fill-opacity="0.40"/>
+  <rect class="bar" style="animation-delay:352ms" x="328" y="167" width="6" height="3" rx="1" fill="#e9dfcc" fill-opacity="0.38"/>
+  <rect class="bar" style="animation-delay:363ms" x="337" y="164" width="6" height="6" rx="1" fill="#e9dfcc" fill-opacity="0.45"/>
+  <rect class="bar" style="animation-delay:374ms" x="346" y="163" width="6" height="7" rx="1" fill="#e9dfcc" fill-opacity="0.47"/>
+  <rect class="bar" style="animation-delay:385ms" x="355" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.34"/>
+  <rect class="bar" style="animation-delay:396ms" x="364" y="164" width="6" height="6" rx="1" fill="#e9dfcc" fill-opacity="0.46"/>
+  <rect class="bar" style="animation-delay:407ms" x="373" y="166" width="6" height="4" rx="1" fill="#e9dfcc" fill-opacity="0.40"/>
+  <rect class="bar" style="animation-delay:418ms" x="382" y="164" width="6" height="6" rx="1" fill="#e9dfcc" fill-opacity="0.45"/>
+  <rect class="bar" style="animation-delay:429ms" x="391" y="168" width="6" height="2" rx="1" fill="#e9dfcc" fill-opacity="0.34"/>
+  <rect class="bar" style="animation-delay:440ms" x="400" y="159" width="6" height="11" rx="1" fill="#e9dfcc" fill-opacity="0.60"/>
+  <rect class="bar" style="animation-delay:451ms" x="409" y="163" width="6" height="7" rx="1" fill="#e9dfcc" fill-opacity="0.48"/>
+  <rect class="bar" style="animation-delay:462ms" x="418" y="163" width="6" height="7" rx="1" fill="#e9dfcc" fill-opacity="0.47"/>
+  <rect class="bar" style="animation-delay:473ms" x="427" y="157" width="6" height="13" rx="1" fill="#e9dfcc" fill-opacity="0.64"/>
+  <rect class="bar" style="animation-delay:484ms" x="436" y="158" width="6" height="12" rx="1" fill="#e9dfcc" fill-opacity="0.62"/>
+  <rect class="bar" style="animation-delay:495ms" x="445" y="163" width="6" height="7" rx="1" fill="#e9dfcc" fill-opacity="0.47"/>
+  <rect class="bar" style="animation-delay:506ms" x="454" y="167" width="6" height="3" rx="1" fill="#e9dfcc" fill-opacity="0.37"/>
+  <rect class="bar" style="animation-delay:517ms" x="463" y="165" width="6" height="5" rx="1" fill="#e9dfcc" fill-opacity="0.41"/>
+  <rect class="bar" style="animation-delay:528ms" x="472" y="154" width="6" height="16" rx="1" fill="#e9dfcc" fill-opacity="0.73"/>
+  <rect class="bar" style="animation-delay:539ms" x="481" y="156" width="6" height="14" rx="1" fill="#e9dfcc" fill-opacity="0.68"/>
+  <rect class="bar" style="animation-delay:550ms" x="490" y="161" width="6" height="9" rx="1" fill="#e9dfcc" fill-opacity="0.52"/>
+  <rect class="bar" style="animation-delay:561ms" x="499" y="168" width="6" height="2" rx="1" fill="#c9a227" />
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="840" y="156" text-anchor="end" font-size="13.5" fill="#8d94a3">TypeScript · Dart · Python · JavaScript</text>
+    <circle class="pulse" cx="640" cy="168" r="3.4" fill="#c9a227"/>
+    <circle cx="640" cy="168" r="2.6" fill="#c9a227"/>
+    <text x="840" y="172" text-anchor="end" font-size="9.5" letter-spacing="1.6" fill="#8d94a3">UPDATED DAILY · 52 WEEKS</text>
+  </g>
 </svg>
