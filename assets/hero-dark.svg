@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-label="Praise Masunga, software engineer in Chinhoyi, Zimbabwe. I build the registers, ledgers and helpdesks that institutions run on. Open to collaboration.">
+  <style>
+  .rise { animation: rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  .d1 { animation-delay: .06s; } .d2 { animation-delay: .16s; }
+  .d3 { animation-delay: .26s; } .d4 { animation-delay: .36s; }
+  .spin-a { animation: spin 46s linear infinite; }
+  .spin-b { animation: spin 82s linear infinite reverse; }
+  .spin-c { animation: spin 24s linear infinite; }
+  .orbit { animation: spin 16s linear infinite; }
+  .spin-a, .spin-b, .spin-c, .orbit { transform-box: view-box; transform-origin: 724px 128px; }
+  .pulse { animation: pulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .rule { animation: rule .9s cubic-bezier(.2,.7,.2,1) .18s both; transform-box: fill-box; transform-origin: left center; }
+  .row-a { animation: slide 58s linear infinite; }
+  .row-b { animation: slide 74s linear infinite reverse; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%, 100% { opacity: .25; transform: scale(1); } 50% { opacity: .7; transform: scale(2.1); } }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(var(--shift)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .rise, .spin-a, .spin-b, .spin-c, .orbit, .pulse, .rule, .row-a, .row-b { animation: none !important; }
+  }</style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e40af" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1e40af" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="heroClip"><rect width="880" height="280"/></clipPath>
+  </defs>
+
+  <rect width="880" height="280" fill="#0d1117"/>
+  <g clip-path="url(#heroClip)">
+    <ellipse cx="724" cy="128" rx="230" ry="190" fill="url(#glow)"/>
+    <g fill="rgba(233, 223, 204, 0.10)">
+      <circle cx="40" cy="28" r="0.9"/><circle cx="74" cy="28" r="0.9"/><circle cx="108" cy="28" r="0.9"/><circle cx="142" cy="28" r="0.9"/><circle cx="176" cy="28" r="0.9"/><circle cx="210" cy="28" r="0.9"/><circle cx="244" cy="28" r="0.9"/><circle cx="278" cy="28" r="0.9"/><circle cx="312" cy="28" r="0.9"/><circle cx="346" cy="28" r="0.9"/><circle cx="380" cy="28" r="0.9"/><circle cx="414" cy="28" r="0.9"/><circle cx="448" cy="28" r="0.9"/><circle cx="482" cy="28" r="0.9"/><circle cx="516" cy="28" r="0.9"/><circle cx="550" cy="28" r="0.9"/><circle cx="584" cy="28" r="0.9"/><circle cx="618" cy="28" r="0.9"/><circle cx="652" cy="28" r="0.9"/><circle cx="686" cy="28" r="0.9"/><circle cx="720" cy="28" r="0.9"/><circle cx="754" cy="28" r="0.9"/><circle cx="788" cy="28" r="0.9"/><circle cx="822" cy="28" r="0.9"/><circle cx="40" cy="56" r="0.9"/><circle cx="74" cy="56" r="0.9"/><circle cx="108" cy="56" r="0.9"/><circle cx="142" cy="56" r="0.9"/><circle cx="176" cy="56" r="0.9"/><circle cx="210" cy="56" r="0.9"/><circle cx="244" cy="56" r="0.9"/><circle cx="278" cy="56" r="0.9"/><circle cx="312" cy="56" r="0.9"/><circle cx="346" cy="56" r="0.9"/><circle cx="380" cy="56" r="0.9"/><circle cx="414" cy="56" r="0.9"/><circle cx="448" cy="56" r="0.9"/><circle cx="482" cy="56" r="0.9"/><circle cx="516" cy="56" r="0.9"/><circle cx="550" cy="56" r="0.9"/><circle cx="584" cy="56" r="0.9"/><circle cx="618" cy="56" r="0.9"/><circle cx="652" cy="56" r="0.9"/><circle cx="686" cy="56" r="0.9"/><circle cx="720" cy="56" r="0.9"/><circle cx="754" cy="56" r="0.9"/><circle cx="788" cy="56" r="0.9"/><circle cx="822" cy="56" r="0.9"/><circle cx="40" cy="84" r="0.9"/><circle cx="74" cy="84" r="0.9"/><circle cx="108" cy="84" r="0.9"/><circle cx="142" cy="84" r="0.9"/><circle cx="176" cy="84" r="0.9"/><circle cx="210" cy="84" r="0.9"/><circle cx="244" cy="84" r="0.9"/><circle cx="278" cy="84" r="0.9"/><circle cx="312" cy="84" r="0.9"/><circle cx="346" cy="84" r="0.9"/><circle cx="380" cy="84" r="0.9"/><circle cx="414" cy="84" r="0.9"/><circle cx="448" cy="84" r="0.9"/><circle cx="482" cy="84" r="0.9"/><circle cx="516" cy="84" r="0.9"/><circle cx="550" cy="84" r="0.9"/><circle cx="584" cy="84" r="0.9"/><circle cx="618" cy="84" r="0.9"/><circle cx="652" cy="84" r="0.9"/><circle cx="686" cy="84" r="0.9"/><circle cx="720" cy="84" r="0.9"/><circle cx="754" cy="84" r="0.9"/><circle cx="788" cy="84" r="0.9"/><circle cx="822" cy="84" r="0.9"/><circle cx="40" cy="112" r="0.9"/><circle cx="74" cy="112" r="0.9"/><circle cx="108" cy="112" r="0.9"/><circle cx="142" cy="112" r="0.9"/><circle cx="176" cy="112" r="0.9"/><circle cx="210" cy="112" r="0.9"/><circle cx="244" cy="112" r="0.9"/><circle cx="278" cy="112" r="0.9"/><circle cx="312" cy="112" r="0.9"/><circle cx="346" cy="112" r="0.9"/><circle cx="380" cy="112" r="0.9"/><circle cx="414" cy="112" r="0.9"/><circle cx="448" cy="112" r="0.9"/><circle cx="482" cy="112" r="0.9"/><circle cx="516" cy="112" r="0.9"/><circle cx="550" cy="112" r="0.9"/><circle cx="584" cy="112" r="0.9"/><circle cx="618" cy="112" r="0.9"/><circle cx="652" cy="112" r="0.9"/><circle cx="686" cy="112" r="0.9"/><circle cx="720" cy="112" r="0.9"/><circle cx="754" cy="112" r="0.9"/><circle cx="788" cy="112" r="0.9"/><circle cx="822" cy="112" r="0.9"/><circle cx="40" cy="140" r="0.9"/><circle cx="74" cy="140" r="0.9"/><circle cx="108" cy="140" r="0.9"/><circle cx="142" cy="140" r="0.9"/><circle cx="176" cy="140" r="0.9"/><circle cx="210" cy="140" r="0.9"/><circle cx="244" cy="140" r="0.9"/><circle cx="278" cy="140" r="0.9"/><circle cx="312" cy="140" r="0.9"/><circle cx="346" cy="140" r="0.9"/><circle cx="380" cy="140" r="0.9"/><circle cx="414" cy="140" r="0.9"/><circle cx="448" cy="140" r="0.9"/><circle cx="482" cy="140" r="0.9"/><circle cx="516" cy="140" r="0.9"/><circle cx="550" cy="140" r="0.9"/><circle cx="584" cy="140" r="0.9"/><circle cx="618" cy="140" r="0.9"/><circle cx="652" cy="140" r="0.9"/><circle cx="686" cy="140" r="0.9"/><circle cx="720" cy="140" r="0.9"/><circle cx="754" cy="140" r="0.9"/><circle cx="788" cy="140" r="0.9"/><circle cx="822" cy="140" r="0.9"/><circle cx="40" cy="168" r="0.9"/><circle cx="74" cy="168" r="0.9"/><circle cx="108" cy="168" r="0.9"/><circle cx="142" cy="168" r="0.9"/><circle cx="176" cy="168" r="0.9"/><circle cx="210" cy="168" r="0.9"/><circle cx="244" cy="168" r="0.9"/><circle cx="278" cy="168" r="0.9"/><circle cx="312" cy="168" r="0.9"/><circle cx="346" cy="168" r="0.9"/><circle cx="380" cy="168" r="0.9"/><circle cx="414" cy="168" r="0.9"/><circle cx="448" cy="168" r="0.9"/><circle cx="482" cy="168" r="0.9"/><circle cx="516" cy="168" r="0.9"/><circle cx="550" cy="168" r="0.9"/><circle cx="584" cy="168" r="0.9"/><circle cx="618" cy="168" r="0.9"/><circle cx="652" cy="168" r="0.9"/><circle cx="686" cy="168" r="0.9"/><circle cx="720" cy="168" r="0.9"/><circle cx="754" cy="168" r="0.9"/><circle cx="788" cy="168" r="0.9"/><circle cx="822" cy="168" r="0.9"/><circle cx="40" cy="196" r="0.9"/><circle cx="74" cy="196" r="0.9"/><circle cx="108" cy="196" r="0.9"/><circle cx="142" cy="196" r="0.9"/><circle cx="176" cy="196" r="0.9"/><circle cx="210" cy="196" r="0.9"/><circle cx="244" cy="196" r="0.9"/><circle cx="278" cy="196" r="0.9"/><circle cx="312" cy="196" r="0.9"/><circle cx="346" cy="196" r="0.9"/><circle cx="380" cy="196" r="0.9"/><circle cx="414" cy="196" r="0.9"/><circle cx="448" cy="196" r="0.9"/><circle cx="482" cy="196" r="0.9"/><circle cx="516" cy="196" r="0.9"/><circle cx="550" cy="196" r="0.9"/><circle cx="584" cy="196" r="0.9"/><circle cx="618" cy="196" r="0.9"/><circle cx="652" cy="196" r="0.9"/><circle cx="686" cy="196" r="0.9"/><circle cx="720" cy="196" r="0.9"/><circle cx="754" cy="196" r="0.9"/><circle cx="788" cy="196" r="0.9"/><circle cx="822" cy="196" r="0.9"/><circle cx="40" cy="224" r="0.9"/><circle cx="74" cy="224" r="0.9"/><circle cx="108" cy="224" r="0.9"/><circle cx="142" cy="224" r="0.9"/><circle cx="176" cy="224" r="0.9"/><circle cx="210" cy="224" r="0.9"/><circle cx="244" cy="224" r="0.9"/><circle cx="278" cy="224" r="0.9"/><circle cx="312" cy="224" r="0.9"/><circle cx="346" cy="224" r="0.9"/><circle cx="380" cy="224" r="0.9"/><circle cx="414" cy="224" r="0.9"/><circle cx="448" cy="224" r="0.9"/><circle cx="482" cy="224" r="0.9"/><circle cx="516" cy="224" r="0.9"/><circle cx="550" cy="224" r="0.9"/><circle cx="584" cy="224" r="0.9"/><circle cx="618" cy="224" r="0.9"/><circle cx="652" cy="224" r="0.9"/><circle cx="686" cy="224" r="0.9"/><circle cx="720" cy="224" r="0.9"/><circle cx="754" cy="224" r="0.9"/><circle cx="788" cy="224" r="0.9"/><circle cx="822" cy="224" r="0.9"/><circle cx="40" cy="252" r="0.9"/><circle cx="74" cy="252" r="0.9"/><circle cx="108" cy="252" r="0.9"/><circle cx="142" cy="252" r="0.9"/><circle cx="176" cy="252" r="0.9"/><circle cx="210" cy="252" r="0.9"/><circle cx="244" cy="252" r="0.9"/><circle cx="278" cy="252" r="0.9"/><circle cx="312" cy="252" r="0.9"/><circle cx="346" cy="252" r="0.9"/><circle cx="380" cy="252" r="0.9"/><circle cx="414" cy="252" r="0.9"/><circle cx="448" cy="252" r="0.9"/><circle cx="482" cy="252" r="0.9"/><circle cx="516" cy="252" r="0.9"/><circle cx="550" cy="252" r="0.9"/><circle cx="584" cy="252" r="0.9"/><circle cx="618" cy="252" r="0.9"/><circle cx="652" cy="252" r="0.9"/><circle cx="686" cy="252" r="0.9"/><circle cx="720" cy="252" r="0.9"/><circle cx="754" cy="252" r="0.9"/><circle cx="788" cy="252" r="0.9"/><circle cx="822" cy="252" r="0.9"/>
+    </g>
+  </g>
+
+  
+  <g stroke="rgba(233, 223, 204, 0.18)" stroke-width="1" fill="none">
+    <path d="M16 28 V16 H28 M852 16 H864 V28"/>
+    <path d="M16 252 V264 H28 M852 264 H864 V252"/>
+  </g>
+
+  <g class="rise d1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" letter-spacing="2.4" fill="#8d94a3">
+    <text x="48" y="42">SOFTWARE ENGINEER · CHINHOYI, ZIMBABWE</text>
+    <text x="832" y="42" text-anchor="end">PRAISETECH.TECH</text>
+  </g>
+
+  <text class="rise d1" x="48" y="126" font-family="Georgia, 'Times New Roman', serif" font-size="72" letter-spacing="-2" fill="#e9dfcc">Praise Masunga</text>
+  <rect class="rule" x="48" y="150" width="104" height="3" fill="#e9dfcc"/>
+
+  <text class="rise d2" x="48" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8d94a3">I build the registers, ledgers and helpdesks that institutions run on.</text>
+
+  <g class="rise d3">
+    <rect x="48" y="202" width="198" height="32" rx="16" fill="rgba(233, 223, 204, 0.05)" stroke="rgba(233, 223, 204, 0.18)"/>
+    <circle class="pulse" cx="67" cy="218" r="4" fill="#c9a227"/>
+    <circle cx="67" cy="218" r="3.2" fill="#c9a227"/>
+    <text x="80" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#e9dfcc">Open to collaboration</text>
+  </g>
+
+  <g class="rise d4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" letter-spacing="1.6" fill="#8d94a3">
+    <text x="48" y="264">GITHUB · @PRAISETECHZW</text>
+    <text x="832" y="264" text-anchor="end">17.36°S · 30.20°E</text>
+  </g>
+  <line x1="48" y1="246" x2="832" y2="246" stroke="rgba(233, 223, 204, 0.18)" stroke-width="1"/>
+
+  <g>
+    <circle cx="724" cy="128" r="90" fill="none" stroke="rgba(233, 223, 204, 0.18)" stroke-width="1"/>
+    <circle class="spin-a" cx="724" cy="128" r="90" fill="none" stroke="#e9dfcc" stroke-width="1.4" stroke-dasharray="58 508" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="724" cy="128" r="67" fill="none" stroke="rgba(233, 223, 204, 0.18)" stroke-width="1"/>
+    <circle class="spin-b" cx="724" cy="128" r="67" fill="none" stroke="#8d94a3" stroke-width="1.6" stroke-dasharray="2 11" opacity="0.7"/>
+    <circle cx="724" cy="128" r="45" fill="none" stroke="rgba(233, 223, 204, 0.18)" stroke-width="1"/>
+    <circle class="spin-c" cx="724" cy="128" r="45" fill="none" stroke="#e9dfcc" stroke-width="2" stroke-dasharray="128 155" stroke-linecap="round" opacity="0.55"/>
+    <g class="orbit"><circle cx="724" cy="38" r="4.5" fill="#c9a227"/></g>
+    <g stroke="#e9dfcc" stroke-width="1.4" opacity="0.7">
+      <line x1="724" y1="128" x2="724" y2="119"/>
+      <line x1="724" y1="128" x2="733" y2="128"/>
+      <line x1="724" y1="128" x2="724" y2="137"/>
+      <line x1="724" y1="128" x2="715" y2="128"/>
+    </g>
+    <circle cx="724" cy="128" r="6" fill="none" stroke="#e9dfcc" stroke-width="1.2"/>
+    <circle cx="724" cy="128" r="2.2" fill="#e9dfcc"/>
+  </g>
+</svg>

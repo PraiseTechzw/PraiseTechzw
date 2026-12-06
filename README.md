@@ -1,6 +1,10 @@
 <div align="center">
 
-# Praise Masunga
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="Praise Masunga, software engineer in Chinhoyi, Zimbabwe. I build the registers, ledgers and helpdesks that institutions run on. Open to collaboration." src="assets/hero-light.svg" width="100%">
+</picture>
 
 **Software engineer in Chinhoyi, Zimbabwe.** I build web, mobile, and AI products for universities, clinics, water services, and small businesses.
 
@@ -12,7 +16,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/signals-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/signals-light.svg">
-  <img alt="6,212 contributions in the last year, 169 public repositories, 242 stars earned, 114 pull requests. TypeScript, Dart, Python, JavaScript." src="assets/signals-light.svg">
+  <img alt="Contributions, public repositories, stars earned and pull requests, with a 52-week contribution sparkline. TypeScript, Dart, Python, JavaScript." src="assets/signals-light.svg" width="100%">
 </picture>
 
 </div>
@@ -56,20 +60,29 @@ There is a VS Code dashboard alongside the CLI. `pip install` the wheel from the
 
 ## Stack
 
+TypeScript and Python carry most of the work. Dart and Kotlin when the product has to live on a phone, PHP where the institution already runs it, Postgres underneath most of it.
+
 <div align="center">
 
-![TypeScript](https://img.shields.io/badge/TypeScript-062b8a?style=flat-square&logo=typescript&logoColor=white)
-![Python](https://img.shields.io/badge/Python-062b8a?style=flat-square&logo=python&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-062b8a?style=flat-square&logo=dart&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-062b8a?style=flat-square&logo=kotlin&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-062b8a?style=flat-square&logo=php&logoColor=white)
-![React](https://img.shields.io/badge/React-062b8a?style=flat-square&logo=react&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-062b8a?style=flat-square&logo=nextdotjs&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-062b8a?style=flat-square&logo=flutter&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-062b8a?style=flat-square&logo=nodedotjs&logoColor=white)
-![Postgres](https://img.shields.io/badge/Postgres-062b8a?style=flat-square&logo=postgresql&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-062b8a?style=flat-square&logo=supabase&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-062b8a?style=flat-square&logo=docker&logoColor=white)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
+  <img alt="Stack: TypeScript, Python, Dart, Kotlin, PHP, React, Next.js, Flutter, Node.js, Postgres, Supabase, Docker, Git and Linux." src="assets/stack-light.svg" width="100%">
+</picture>
+
+</div>
+
+## The year, one cell at a time
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PraiseTechzw/PraiseTechzw/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PraiseTechzw/PraiseTechzw/output/snake-light.svg">
+  <img alt="The contribution graph being cleared by a snake." src="https://raw.githubusercontent.com/PraiseTechzw/PraiseTechzw/output/snake-light.svg" width="100%">
+</picture>
+
+<sub>Rebuilt nightly from the contribution graph. The plate above counts the same year.</sub>
 
 </div>
 
