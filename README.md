@@ -32,10 +32,24 @@
   <img alt="Selected work ranked by shipped impact: Autopilot CLI, Taste of Zimbabwe, itrack Zimbabwe, Borewatch, CUT SmartFix, CUT ICT Helpdesk, Teachfolio and Mama Mobile." src="assets/work-light.svg" width="100%">
 </picture>
 
+</div>
+
 **Index** &nbsp; 01 [Autopilot CLI](https://github.com/PraiseTechzw/autopilot-cli) · 02 [Taste of Zimbabwe](https://github.com/PraiseTechzw/recipe) · 03 [itrack Zimbabwe](https://github.com/PraiseTechzw/itrack-zimbabwe) · 04 [Borewatch](https://github.com/PraiseTechzw/borewatch)<br>
 05 [CUT SmartFix](https://github.com/PraiseTechzw/cut-smartfix) · 06 [CUT ICT Helpdesk](https://github.com/PraiseTechzw/CUT-ICT-HELPDESK) · 07 [Teachfolio](https://github.com/PraiseTechzw/teachfolio) · 08 [Mama Mobile](https://github.com/PraiseTechzw/mama-mobile)
 
 <sub>Also: [Paynow NodeJS SDK](https://github.com/PraiseTechzw/Paynow-NodeJS-SDK) · [mamas-shop](https://github.com/PraiseTechzw/mamas-shop) · [Lunavo](https://github.com/PraiseTechzw/Lunavo)</sub>
+
+### From the live products
+
+<div align="center">
+
+<a href="https://github.com/PraiseTechzw/autopilot-cli"><img src="site/plates/autopilot.webp" alt="Autopilot CLI website: headline reads 'Git automation that respects your control', with a launch button and install command." width="32%"></a>&nbsp;
+<a href="https://github.com/PraiseTechzw/teachfolio"><img src="site/plates/teachfolio.webp" alt="Teachfolio sign-in screen: a blue panel reading 'Make every lesson part of your story' beside a login form for teachers." width="32%"></a>&nbsp;
+<a href="https://github.com/PraiseTechzw/cut-smartfix"><img src="site/plates/cut-smartfix.webp" alt="CUT SmartFix administrator sign-in screen with role-based access notes." width="32%"></a>
+
+<a href="https://github.com/PraiseTechzw/recipe"><img src="site/plates/recipe.webp" alt="Four screens of the Zimbabwe Traditional Recipes app: a recipe search list, a Bota recipe with ingredients, an achievements screen, and a featured-recipes home screen." width="92%"></a>
+
+<sub><b>Autopilot CLI</b> · <b>Teachfolio</b> · <b>CUT SmartFix</b> · <b>Taste of Zimbabwe</b> — captured from the running products.</sub>
 
 </div>
 
