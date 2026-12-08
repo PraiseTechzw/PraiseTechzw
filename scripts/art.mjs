@@ -42,6 +42,7 @@ const palette = {
     hair: "rgba(6, 43, 138, 0.10)",
     card: "rgba(255, 255, 255, 0.28)",
     glow: "rgba(6, 43, 138, 0.09)",
+    goldText: "#6f5209",
   },
   dark: {
     bg: "#0d1117",
@@ -51,6 +52,7 @@ const palette = {
     hair: "rgba(233, 223, 204, 0.10)",
     card: "rgba(233, 223, 204, 0.05)",
     glow: "rgba(30, 64, 175, 0.34)",
+    goldText: "#e2b84a",
   },
 };
 
@@ -425,57 +427,266 @@ function linkChip(link, theme) {
 `;
 }
 
+/** A four-point star, used as the reach marker on the work plate. */
+function sparkle(cx, cy, r) {
+  const inner = r * 0.32;
+  const pts = [];
+  for (let k = 0; k < 8; k++) {
+    const a = -Math.PI / 2 + (k * Math.PI) / 4;
+    const rad = k % 2 === 0 ? r : inner;
+    pts.push(`${(cx + Math.cos(a) * rad).toFixed(2)},${(cy + Math.sin(a) * rad).toFixed(2)}`);
+  }
+  return `M${pts.join("L")}Z`;
+}
+
 /**
- * The selected-work board: one editorial row per project, ranked by impact.
- * Star counts come from site/projects.json so the artwork never goes stale.
+ * The selected-work plate: a compass rose of open-source reach over a
+ * two-column index. The rose is the one loud element; the index stays quiet
+ * and readable. Star counts come from site/projects.json.
  */
 function workBoard(theme) {
   const t = palette[theme];
   const W = 880;
-  const headerH = 56;
-  const rowH = 90;
-  const cardH = 78;
-  const H = headerH + PROJECTS.length * rowH + 40;
+  const H = 920;
+  const cx = 440;
+  const cy = 256;
+  const maxR = 136;
+  const innerR = 24;
+  const rad = (deg) => (deg * Math.PI) / 180;
 
-  const rows = PROJECTS.map((p, i) => {
-    const y = headerH + i * rowH;
-    const stars = projectStats[p.repo]?.stars;
-    const tagW = Math.round(24 + p.tag.length * 6.7);
-    const tagX = 832 - tagW;
-    const meta = `<text x="832" y="${y + 53}" text-anchor="end" font-family="${SANS}" font-size="11.5" fill="${t.soft}">${stars == null ? "" : `<tspan fill="${AMBER}">★ ${stars}</tspan> · `}${esc(p.meta)}</text>`;
-    return `  <g class="w" style="animation-delay:${60 + i * 45}ms">
-    <rect x="24" y="${y}" width="832" height="${cardH}" rx="14" fill="${t.card}" stroke="${t.line}"/>
-    <rect x="24" y="${y + 12}" width="3" height="54" rx="1.5" fill="${t.ink}" opacity=".8"/>
-    <text x="48" y="${y + 34}" font-family="${SERIF}" font-size="26" fill="${t.soft}" opacity=".55">${String(i + 1).padStart(2, "0")}</text>
-    <text x="92" y="${y + 31}" font-family="${SERIF}" font-size="22" letter-spacing="-.3" fill="${t.ink}">${esc(p.title)}</text>
-    <text x="92" y="${y + 54}" font-family="${SANS}" font-size="12" fill="${t.soft}">${esc(p.impact)}</text>
-    <rect x="${tagX}" y="${y + 13}" width="${tagW}" height="20" rx="10" fill="none" stroke="${t.line}"/>
-    <text x="${tagX + tagW / 2}" y="${y + 27}" text-anchor="middle" font-family="${SANS}" font-size="9" letter-spacing="1.3" fill="${t.soft}">${esc(p.tag)}</text>
-    ${meta}
-  </g>`;
+  const items = PROJECTS.map((p, i) => {
+    const stars = projectStats[p.repo]?.stars ?? null;
+    const angle = -90 + i * 45;
+    const value = Math.max(0, Math.min(stars ?? 0, 20));
+    const r = innerR + (value / 20) * (maxR - innerR);
+    return {
+      ...p,
+      i,
+      stars,
+      angle,
+      r,
+      x: cx + Math.cos(rad(angle)) * r,
+      y: cy + Math.sin(rad(angle)) * r,
+    };
+  });
+
+  const totalStars = items.reduce((n, p) => n + (p.stars || 0), 0);
+  const fields = new Set(items.map((p) => p.tag)).size;
+
+  const polygon = `${items
+    .map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(2)} ${p.y.toFixed(2)}`)
+    .join(" ")} Z`;
+
+  const rings = [0.25, 0.5, 0.75, 1]
+    .map((k, i) => {
+      const r = maxR * k;
+      return `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="${t.line}" stroke-width="1"${i === 3 ? ' stroke-dasharray="1 6"' : ""}/>`;
+    })
+    .join("\n");
+
+  const spokes = Array.from({ length: 8 }, (_, i) => {
+    const a = rad(-90 + i * 45);
+    const x2 = cx + Math.cos(a) * maxR;
+    const y2 = cy + Math.sin(a) * maxR;
+    return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${t.hair}" stroke-width="1"/>`;
   }).join("\n");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Selected work: ${PROJECTS.map((p) => `${p.title}. ${p.impact}`).join(" ")}">
+  const nodes = items
+    .map((p) => {
+      const marker = 5 + (p.stars || 0) * 0.4;
+      const halo = marker * 2.2;
+      const delay = 320 + p.i * 75;
+      const a = rad(p.angle);
+      const out = halo + 16;
+      const label = {
+        x: p.x + Math.cos(a) * out,
+        y: p.y + Math.sin(a) * out + 4,
+        anchor: Math.cos(a) > 0.35 ? "start" : Math.cos(a) < -0.35 ? "end" : "middle",
+      };
+      return `  <g class="node" style="transform-box:view-box;transform-origin:${p.x.toFixed(2)}px ${p.y.toFixed(2)}px;animation-delay:${delay}ms">
+    <circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${halo.toFixed(1)}" fill="${AMBER}" opacity=".18"/>
+    <path d="${sparkle(p.x, p.y, marker)}" fill="${AMBER}" stroke="${t.ink}" stroke-width=".8" stroke-linejoin="round"/>
+  </g>
+  <text class="nodeLabel" x="${label.x.toFixed(2)}" y="${label.y.toFixed(2)}" text-anchor="${label.anchor}" font-family="${SERIF}" font-size="12.5" fill="${t.ink}" style="animation-delay:${delay + 90}ms">${String(p.i + 1).padStart(2, "0")}</text>`;
+    })
+    .join("\n");
+
+  const domainLabel = (tag) => {
+    const map = {
+      "DEV TOOLING": "Dev tooling",
+      CONSUMER: "Consumer",
+      ERP: "ERP",
+      WATER: "Water",
+      CAMPUS: "Campus",
+      EDUCATION: "Education",
+      HEALTH: "Health",
+    };
+    return map[tag] || tag.toLowerCase();
+  };
+
+  /** Split a sentence into two balanced lines, never past the column. */
+  const wrap = (text, size, maxWidth) => {
+    const estimate = (s) => s.length * size * 0.48;
+    if (estimate(text) <= maxWidth) return [text];
+    const words = text.split(" ");
+    const stop = new Set(["and", "or", "a", "an", "the", "of", "for", "with", "in", "to", "on", "by", "at", "from", "as", "but"]);
+    const bare = (w) => w.toLowerCase().replace(/[^a-z]/g, "");
+    let best = null;
+    for (let i = 1; i < words.length; i++) {
+      const a = words.slice(0, i).join(" ");
+      const b = words.slice(i).join(" ");
+      const wa = estimate(a);
+      const wb = estimate(b);
+      if (wa <= maxWidth && wb <= maxWidth) {
+        const tail = words[i - 1];
+        const bWords = words.length - i;
+        let penalty = 0;
+        if (stop.has(bare(words[i]))) penalty += 55;
+        if (/^[—–-]/.test(words[i])) penalty += 90;
+        if (stop.has(bare(tail))) penalty += 70;
+        if (/[0-9+]/.test(tail)) penalty += 70;
+        if (/[—-]$/.test(tail)) penalty += 60;
+        if (/[.!?]$/.test(tail)) penalty -= 45;
+        if (bWords === 1) penalty += 120;
+        else if (b.length < 20) penalty += 40;
+        else if (wb < wa * 0.45) penalty += 25;
+        const score = Math.max(wa, wb) + penalty;
+        if (!best || score < best.score) best = { lines: [a, b], score };
+      }
+    }
+    if (best) return best.lines;
+    const lines = [];
+    let line = "";
+    for (const word of words) {
+      const test = line ? `${line} ${word}` : word;
+      if (!line || estimate(test) <= maxWidth) line = test;
+      else {
+        lines.push(line);
+        line = word;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  };
+
+  const entries = items
+    .map((p) => {
+      const col = p.i < 4 ? 0 : 1;
+      const x = col === 0 ? 48 : 464;
+      const y = 460 + (p.i % 4) * 100;
+      const textX = x + 40;
+      const rightX = col === 0 ? 416 : 832;
+      const lines = wrap(p.impact, 10.5, 300).slice(0, 2);
+      const meta = `${domainLabel(p.tag)}, ${p.meta.replace(/ · /g, ", ")}`;
+      const metaY = y + 74;
+      return `  <g class="entry" style="animation-delay:${700 + p.i * 55}ms">
+    ${p.i % 4 === 0 ? "" : `<line x1="${textX}" y1="${y - 10}" x2="${rightX}" y2="${y - 10}" stroke="${t.hair}" stroke-width="1"/>`}
+    <text x="${x}" y="${y + 21}" font-family="${SERIF}" font-size="21" fill="${t.soft}" opacity=".75">${String(p.i + 1).padStart(2, "0")}</text>
+    <text x="${textX}" y="${y + 20}" font-family="${SERIF}" font-size="17" letter-spacing="-.2" fill="${t.ink}">${esc(p.title)}</text>
+    ${p.stars == null ? "" : `<text x="${rightX}" y="${y + 20}" text-anchor="end" font-family="${SANS}" font-size="9.5" letter-spacing=".6" fill="${t.goldText}">★ ${p.stars}</text>`}
+    <text x="${textX}" y="${y + 40}" font-family="${SANS}" font-size="10.5" fill="${t.soft}">${esc(lines[0] || "")}${lines[1] ? `<tspan x="${textX}" dy="14">${esc(lines[1])}</tspan>` : ""}</text>
+    <text x="${textX}" y="${metaY}" font-family="${SANS}" font-size="9.5" fill="${t.soft}">${esc(meta)}</text>
+  </g>`;
+    })
+    .join("\n");
+
+  const legend = [
+    { stars: 18, r: 12.2 },
+    { stars: 9, r: 8.6 },
+    { stars: 2, r: 5.8 },
+  ]
+    .map((l, i) => {
+      const y = 168 + i * 36;
+      return `    <circle cx="762" cy="${y}" r="${(l.r * 2.1).toFixed(1)}" fill="${AMBER}" opacity=".18"/>
+    <path d="${sparkle(762, y, l.r)}" fill="${AMBER}" stroke="${t.ink}" stroke-width=".7" stroke-linejoin="round"/>
+    <text x="786" y="${y + 3.5}" font-family="${SANS}" font-size="9.5" fill="${t.soft}">${l.stars} stars</text>`;
+    })
+    .join("\n");
+
+  const alt = `Selected work ranked by shipped impact: ${PROJECTS.map((p) => p.title).join(", ")}. A compass rose plots GitHub stars by rank; the index gives each project's field, stack and reach.`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}">
   <style>
-    .w { animation: wr .7s cubic-bezier(.2,.7,.2,1) both; }
-    @keyframes wr { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .w { animation: none !important; } }
+    .rose { stroke-dasharray: 1; stroke-dashoffset: 0; fill-opacity: 1; animation: roseDraw 1.1s cubic-bezier(.2,.7,.2,1) .15s both, roseFade .9s ease-out .55s both; }
+    .node { animation: nodePop .6s cubic-bezier(.2,.7,.2,1) both; }
+    .nodeLabel { animation: labelIn .5s ease-out both; }
+    .entry { animation: entryIn .7s cubic-bezier(.2,.7,.2,1) both; }
+    .ring { animation: ringIn .8s ease-out .08s both; }
+    @keyframes roseDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes roseFade { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+    @keyframes nodePop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+    @keyframes labelIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes entryIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes ringIn { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .rose, .node, .nodeLabel, .entry, .ring { animation: none !important; } }
   </style>
+  <defs>
+    <linearGradient id="roseFill-${theme}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${t.ink}" stop-opacity="${theme === "dark" ? ".13" : ".10"}"/>
+      <stop offset="1" stop-color="${AMBER}" stop-opacity=".05"/>
+    </linearGradient>
+    <radialGradient id="plateGlow-${theme}" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="${theme === "dark" ? "#1e40af" : "#062b8a"}" stop-opacity="${theme === "dark" ? ".24" : ".07"}"/>
+      <stop offset="1" stop-color="${theme === "dark" ? "#1e40af" : "#062b8a"}" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-${theme}" width="32" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".8" fill="${t.hair}"/>
+    </pattern>
+  </defs>
 
   <rect width="${W}" height="${H}" fill="${t.bg}"/>
-  <g font-family="${SANS}" font-size="10" letter-spacing="2.4" fill="${t.soft}">
-    <text x="48" y="34">SELECTED WORK</text>
-    <text x="832" y="34" text-anchor="end">RANKED BY SHIPPED IMPACT</text>
-  </g>
-  <line x1="24" y1="46" x2="856" y2="46" stroke="${t.line}" stroke-width="1"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="260" ry="190" fill="url(#plateGlow-${theme})"/>
+  <rect x="48" y="84" width="784" height="336" fill="url(#dots-${theme})"/>
 
-${rows}
-
-  <line x1="24" y1="${H - 28}" x2="856" y2="${H - 28}" stroke="${t.line}" stroke-width="1"/>
-  <g font-family="${SANS}" font-size="9" letter-spacing="1.5" fill="${t.soft}">
-    <text x="48" y="${H - 12}">STARS REFRESHED DAILY · EVERYTHING ELSE SHIPPED AND RUNNING</text>
-    <text x="832" y="${H - 12}" text-anchor="end">PRAISETECH.TECH</text>
+  <g stroke="${t.line}" stroke-width="1" fill="none">
+    <path d="M48 84 V72 H60"/>
+    <path d="M820 72 H832 V84"/>
+    <path d="M48 420 V432 H60"/>
+    <path d="M820 432 H832 V420"/>
   </g>
+
+  <text x="48" y="44" font-family="${SERIF}" font-size="33" letter-spacing="-.7" fill="${t.ink}">Eight systems</text>
+  <g font-family="${SANS}" font-size="9.5" fill="${t.soft}">
+    <text x="832" y="34" text-anchor="end">Selected work</text>
+    <text x="832" y="50" text-anchor="end">Ranked by shipped impact</text>
+  </g>
+  <line x1="48" y1="64" x2="832" y2="64" stroke="${t.line}" stroke-width="1"/>
+
+  <g class="ring">
+${rings}
+${spokes}
+  </g>
+
+  <path class="rose" pathLength="1" d="${polygon}" fill="url(#roseFill-${theme})" stroke="${t.ink}" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <circle cx="${cx}" cy="${cy}" r="23" fill="${t.bg}" stroke="${t.line}" stroke-width="1"/>
+  <path d="${sparkle(cx, cy, 10)}" fill="${AMBER}" stroke="${t.ink}" stroke-width=".7" stroke-linejoin="round"/>
+  <circle cx="${cx}" cy="${cy}" r="1.8" fill="${t.ink}"/>
+
+${nodes}
+
+  <g font-family="${SANS}" font-size="10.5" fill="${t.soft}">
+    <text x="48" y="128" font-family="${SERIF}" font-style="italic" font-size="19" fill="${t.ink}">How to read it</text>
+    <text x="48" y="150">Radius is GitHub stars.</text>
+    <text x="48" y="166">Spokes run clockwise in rank order.</text>
+    <text x="48" y="182">The index below is the key.</text>
+  </g>
+
+  <g font-family="${SANS}" font-size="9.5" fill="${t.soft}">
+    <text x="832" y="128" text-anchor="end" font-family="${SERIF}" font-style="italic" font-size="16" fill="${t.ink}">Reach</text>
+${legend}
+    <text x="832" y="276" text-anchor="end">Bigger node, more stars.</text>
+    <text x="832" y="292" text-anchor="end">Stars refresh daily.</text>
+  </g>
+
+  <line x1="448" y1="460" x2="448" y2="860" stroke="${t.line}" stroke-width="1"/>
+  <path d="M448 454 L451 458 L448 462 L445 458 Z" fill="${AMBER}"/>
+
+${entries}
+
+  <line x1="48" y1="880" x2="832" y2="880" stroke="${t.line}" stroke-width="1"/>
+  <text x="48" y="902" font-family="${SANS}" font-size="9.5" fill="${t.soft}">${fields} fields, ${totalStars} stars on these repos.</text>
+  <text x="832" y="902" text-anchor="end" font-family="${SERIF}" font-style="italic" font-size="12" fill="${t.ink}">Shipped, not demoed.</text>
 </svg>
 `;
 }
