@@ -66,7 +66,7 @@ This repository is organized to keep the public profile clean while still making
 - `site/`: the GitHub Pages showcase source
 - `site/plates/`: real product screenshots used by the showcase and the profile README, stored as WebP
 - `assets/signals-light.svg` and `assets/signals-dark.svg`: committed figures plate for the profile README, with a 52-week sparkline, one per GitHub theme
-- `assets/hero-*.svg`, `assets/stack-*.svg`, `assets/work-*.svg`, `assets/footer-*.svg`: the animated banner, marquee stack, selected-work board and signature footer, one per GitHub theme
+- `assets/hero-*.svg`, `assets/stack-*.svg`, `assets/work-*.svg`, `assets/footer-*.svg`: the animated banner, marquee stack, selected-work compass plate and signature footer, one per GitHub theme
 - `assets/link-*.svg`: the two-tone contact chips, one file per link per theme
 - `scripts/art.mjs`: renders all of the above from `scripts/logos.json` and the cached star counts; no dependencies
 - `scripts/signals.mjs`: renders the signals plate, `site/signals.json` and `site/projects.json` from live GitHub data; no dependencies

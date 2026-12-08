@@ -29,7 +29,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/work-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/work-light.svg">
-  <img alt="Selected work ranked by shipped impact: Autopilot CLI, Taste of Zimbabwe, itrack Zimbabwe, Borewatch, CUT SmartFix, CUT ICT Helpdesk, Teachfolio and Mama Mobile." src="assets/work-light.svg" width="100%">
+  <img alt="Selected work ranked by shipped impact: Autopilot CLI, Taste of Zimbabwe, itrack Zimbabwe, Borewatch, CUT SmartFix, CUT ICT Helpdesk, Teachfolio and Mama Mobile. A compass rose plots GitHub stars by rank above a two-column index of each project's field, stack and reach." src="assets/work-light.svg" width="100%">
 </picture>
 
 </div>
