@@ -34,10 +34,36 @@
 
 </div>
 
-**Index** &nbsp; 01 [Autopilot CLI](https://github.com/PraiseTechzw/autopilot-cli) · 02 [Taste of Zimbabwe](https://github.com/PraiseTechzw/recipe) · 03 [itrack Zimbabwe](https://github.com/PraiseTechzw/itrack-zimbabwe) · 04 [Borewatch](https://github.com/PraiseTechzw/borewatch)<br>
-05 [CUT SmartFix](https://github.com/PraiseTechzw/cut-smartfix) · 06 [CUT ICT Helpdesk](https://github.com/PraiseTechzw/CUT-ICT-HELPDESK) · 07 [Teachfolio](https://github.com/PraiseTechzw/teachfolio) · 08 [Mama Mobile](https://github.com/PraiseTechzw/mama-mobile)
+<div align="center">
 
-<sub>Also: [Paynow NodeJS SDK](https://github.com/PraiseTechzw/Paynow-NodeJS-SDK) · [mamas-shop](https://github.com/PraiseTechzw/mamas-shop) · [Lunavo](https://github.com/PraiseTechzw/Lunavo)</sub>
+<table align="center">
+  <tbody>
+    <tr>
+      <th colspan="2"><sub>INDEX</sub></th>
+    </tr>
+    <tr>
+      <td><sub>01</sub> <a href="https://github.com/PraiseTechzw/autopilot-cli"><b>Autopilot CLI</b></a> <sub>· Dev tooling</sub></td>
+      <td><sub>05</sub> <a href="https://github.com/PraiseTechzw/cut-smartfix"><b>CUT SmartFix</b></a> <sub>· Campus</sub></td>
+    </tr>
+    <tr>
+      <td><sub>02</sub> <a href="https://github.com/PraiseTechzw/recipe"><b>Taste of Zimbabwe</b></a> <sub>· Consumer</sub></td>
+      <td><sub>06</sub> <a href="https://github.com/PraiseTechzw/CUT-ICT-HELPDESK"><b>CUT ICT Helpdesk</b></a> <sub>· Campus</sub></td>
+    </tr>
+    <tr>
+      <td><sub>03</sub> <a href="https://github.com/PraiseTechzw/itrack-zimbabwe"><b>itrack Zimbabwe</b></a> <sub>· ERP</sub></td>
+      <td><sub>07</sub> <a href="https://github.com/PraiseTechzw/teachfolio"><b>Teachfolio</b></a> <sub>· Education</sub></td>
+    </tr>
+    <tr>
+      <td><sub>04</sub> <a href="https://github.com/PraiseTechzw/borewatch"><b>Borewatch</b></a> <sub>· Water</sub></td>
+      <td><sub>08</sub> <a href="https://github.com/PraiseTechzw/mama-mobile"><b>Mama Mobile</b></a> <sub>· Health</sub></td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center"><sub>MORE WORK</sub> &nbsp; <a href="https://github.com/PraiseTechzw/Paynow-NodeJS-SDK">Paynow NodeJS SDK</a> · <a href="https://github.com/PraiseTechzw/mamas-shop">mamas-shop</a> · <a href="https://github.com/PraiseTechzw/Lunavo">Lunavo</a></td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
 
 ### From the live products
 
